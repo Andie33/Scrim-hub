@@ -28,6 +28,29 @@ Open http://localhost:3000. With no Supabase keys, ScrimHub runs in **demo mode*
    ```
 4. Restart the dev server. The app switches to `SupabaseRepo` and real email/password auth automatically.
 
+## Deploying
+
+### GitHub Pages (free, static)
+
+The repo includes `.github/workflows/deploy-pages.yml`, which builds a static export and publishes it on every push to `main`.
+
+1. The repository must be **public** (or on a paid plan) for Pages to be available.
+2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow manually from the **Actions** tab).
+4. The site goes live at `https://<user>.github.io/<repo>/`.
+
+To use Supabase instead of demo mode, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as repository secrets. Also add the Pages URL under **Authentication → URL Configuration** in Supabase.
+
+Build the static site locally with:
+
+```bash
+STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/<repo> npm run build   # output in out/
+```
+
+### Vercel / any Node host
+
+Import the repo, then run `npm run build && npm start`. No configuration is needed. This mode also sends security headers.
+
 ## Features
 
 | Area | What you can do |
@@ -48,6 +71,7 @@ src/
     page.tsx               landing
     (auth)/login, signup   auth pages
     (app)/…                authenticated app (dashboard, players, teams, scrims, profile)
+                           player/team pages use ?id= (/players/view?id=…) so every route is static
   components/
     ui/                    Button, Card, Badge, fields, Modal, Tabs…
     game/                  RankBadge, RoleIcon, Avatar/TeamLogo, PlayerCard, TeamCard, ScrimCard, modals, forms

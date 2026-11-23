@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { ArrowLeft, Check, Crown, LogOut, MailPlus, Pencil, Plus, Send, Trash2, UserMinus, UsersRound, X } from "lucide-react";
 import { useApp } from "@/components/providers/app-provider";
@@ -22,8 +22,7 @@ import { rankIndex, teamAverageRank, timeAgo } from "@/lib/utils";
 
 type Tab = "roster" | "recruit" | "applications" | "scrims";
 
-function TeamDetail() {
-  const { id } = useParams<{ id: string }>();
+function TeamDetail({ id }: { id: string }) {
   const params = useSearchParams();
   const router = useRouter();
   const app = useApp();
@@ -171,7 +170,7 @@ function TeamDetail() {
                 <Card key={m.profileId} interactive className="group animate-fade-up overflow-hidden" style={{ animationDelay: `${i * 50}ms` }}>
                   <div className="h-1" style={{ background: ROLE_COLORS[m.role] }} />
                   <div className="flex flex-col items-center p-5 text-center">
-                    <Link href={`/players/${p.id}`} className="flex flex-col items-center">
+                    <Link href={`/players/view?id=${p.id}`} className="flex flex-col items-center">
                       <div className="relative">
                         <Avatar name={p.displayName} hue={p.hue} size="lg" />
                         {(m.isCaptain || team.ownerId === p.id) && (
@@ -236,7 +235,7 @@ function TeamDetail() {
                 {subs.map((m) => {
                   const p = profileById.get(m.profileId);
                   return p ? (
-                    <Link key={m.profileId} href={`/players/${p.id}`} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 hover:border-line-strong">
+                    <Link key={m.profileId} href={`/players/view?id=${p.id}`} className="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 hover:border-line-strong">
                       <Avatar name={p.displayName} hue={p.hue} size="sm" />
                       <div>
                         <p className="font-semibold">{p.displayName}</p>
@@ -273,7 +272,7 @@ function TeamDetail() {
               <div className="space-y-2">
                 {prospects.map(({ p, match }) => (
                   <Card key={p.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-                    <Link href={`/players/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                    <Link href={`/players/view?id=${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                       <Avatar name={p.displayName} hue={p.hue} size="md" />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
@@ -341,7 +340,7 @@ function TeamDetail() {
                     <div className="flex items-start gap-3">
                       <Avatar name={p.displayName} hue={p.hue} size="md" />
                       <div className="min-w-0 flex-1">
-                        <Link href={`/players/${p.id}`} className="font-display text-lg font-bold hover:text-accent-hot">
+                        <Link href={`/players/view?id=${p.id}`} className="font-display text-lg font-bold hover:text-accent-hot">
                           {p.displayName}
                         </Link>
                         <p className="font-mono text-xs text-faint">{p.riotId}</p>
@@ -427,10 +426,15 @@ function TeamDetail() {
   );
 }
 
+function TeamFromQuery() {
+  const id = useSearchParams().get("id") ?? "";
+  return <TeamDetail key={id} id={id} />;
+}
+
 export default function TeamPage() {
   return (
     <Suspense>
-      <TeamDetail />
+      <TeamFromQuery />
     </Suspense>
   );
 }

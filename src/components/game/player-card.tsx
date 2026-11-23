@@ -27,7 +27,7 @@ export function PlayerCard({
         className="absolute inset-x-0 top-0 h-20 opacity-60 transition-opacity group-hover:opacity-100"
         style={{ background: `radial-gradient(120% 100% at 0% 0%, hsl(${player.hue} 70% 40% / 0.25), transparent 60%)` }}
       />
-      <Link href={`/players/${player.id}`} className="relative flex flex-1 flex-col p-5">
+      <Link href={`/players/view?id=${player.id}`} className="relative flex flex-1 flex-col p-5">
         <div className="flex items-start gap-3">
           <Avatar name={player.displayName} hue={player.hue} size="md" />
           <div className="min-w-0 flex-1">

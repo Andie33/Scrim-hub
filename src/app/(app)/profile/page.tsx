@@ -44,7 +44,7 @@ export default function ProfilePage() {
         title="Your profile"
         description="Keep your card current — captains filter on rank, role and availability."
         actions={
-          <Link href={`/players/${me.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
+          <Link href={`/players/view?id=${me.id}`} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
             View public profile <ExternalLink className="size-3.5" />
           </Link>
         }

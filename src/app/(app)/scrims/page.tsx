@@ -182,7 +182,7 @@ function ScrimFinder() {
                                   <div key={r.id} className="flex flex-col gap-2 rounded-lg border border-line bg-surface p-3 sm:flex-row sm:items-center">
                                     {t && <TeamLogo tag={t.tag} hue={t.hue} size="sm" />}
                                     <div className="min-w-0 flex-1">
-                                      <Link href={`/teams/${r.teamId}`} className="font-semibold hover:text-accent">
+                                      <Link href={`/teams/view?id=${r.teamId}`} className="font-semibold hover:text-accent">
                                         {t?.name}
                                       </Link>
                                       <span className="ml-2 text-xs text-faint">

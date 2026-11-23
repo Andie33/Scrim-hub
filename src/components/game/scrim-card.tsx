@@ -36,7 +36,7 @@ export function ScrimCard({
         <div className="min-w-0 flex-1 p-4">
           <div className="flex flex-wrap items-center gap-2">
             {team && (
-              <Link href={`/teams/${team.id}`} className="flex min-w-0 items-center gap-2 hover:text-accent-hot">
+              <Link href={`/teams/view?id=${team.id}`} className="flex min-w-0 items-center gap-2 hover:text-accent-hot">
                 <TeamLogo tag={team.tag} hue={team.hue} size="xs" />
                 <span className="truncate font-display font-bold">{team.name}</span>
               </Link>
@@ -44,7 +44,7 @@ export function ScrimCard({
             {opponent && (
               <>
                 <Swords className="size-4 text-accent" />
-                <Link href={`/teams/${opponent.id}`} className="flex min-w-0 items-center gap-2 hover:text-accent-hot">
+                <Link href={`/teams/view?id=${opponent.id}`} className="flex min-w-0 items-center gap-2 hover:text-accent-hot">
                   <TeamLogo tag={opponent.tag} hue={opponent.hue} size="xs" />
                   <span className="truncate font-display font-bold">{opponent.name}</span>
                 </Link>

@@ -15,7 +15,7 @@ export function TeamCard({ team, profiles, mine }: { team: Team; profiles: Map<s
   const total = team.record.wins + team.record.losses;
   const wr = total ? Math.round((team.record.wins / total) * 100) : 0;
   return (
-    <Link href={`/teams/${team.id}`} className="block min-w-0">
+    <Link href={`/teams/view?id=${team.id}`} className="block min-w-0">
       <Card interactive className="group h-full overflow-hidden p-5">
         <div
           className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full opacity-30 blur-3xl transition-opacity group-hover:opacity-60"

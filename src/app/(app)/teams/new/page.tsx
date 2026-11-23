@@ -29,7 +29,7 @@ export default function NewTeamPage() {
           onCancel={() => router.back()}
           onSubmit={async (d) => {
             const id = await createTeam(d);
-            if (id) router.push(`/teams/${id}`);
+            if (id) router.push(`/teams/view?id=${id}`);
           }}
         />
       </Card>

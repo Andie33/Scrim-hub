@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useState } from "react";
 import { ArrowLeft, Check, Copy, Pencil, UserPlus, UserX } from "lucide-react";
 import { useApp } from "@/components/providers/app-provider";
 import { Card, CardHeader } from "@/components/ui/card";
@@ -16,8 +16,7 @@ import { AvailabilityStrip } from "@/components/game/availability";
 import { InvitePlayerModal } from "@/components/game/action-modals";
 import { rankLabel } from "@/lib/utils";
 
-export default function PlayerProfilePage() {
-  const { id } = useParams<{ id: string }>();
+function PlayerProfile({ id }: { id: string }) {
   const { profileById, db, me } = useApp();
   const [copied, setCopied] = useState(false);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -159,7 +158,7 @@ export default function PlayerProfilePage() {
                 teams.map((t) => {
                   const mem = t.members.find((m) => m.profileId === p.id)!;
                   return (
-                    <Link key={t.id} href={`/teams/${t.id}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-surface-2">
+                    <Link key={t.id} href={`/teams/view?id=${t.id}`} className="flex items-center gap-3 rounded-xl p-2 hover:bg-surface-2">
                       <TeamLogo tag={t.tag} hue={t.hue} size="sm" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate font-semibold">{t.name}</p>
@@ -189,5 +188,18 @@ export default function PlayerProfilePage() {
 
       <InvitePlayerModal player={p} open={inviteOpen} onClose={() => setInviteOpen(false)} />
     </>
+  );
+}
+
+function PlayerFromQuery() {
+  const id = useSearchParams().get("id") ?? "";
+  return <PlayerProfile key={id} id={id} />;
+}
+
+export default function PlayerProfilePage() {
+  return (
+    <Suspense>
+      <PlayerFromQuery />
+    </Suspense>
   );
 }

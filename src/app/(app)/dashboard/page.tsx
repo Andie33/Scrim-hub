@@ -194,7 +194,7 @@ export default function DashboardPage() {
                         {t && <TeamLogo tag={t.tag} hue={t.hue} size="sm" />}
                         <div className="min-w-0 flex-1">
                           <p className="text-sm">
-                            <Link href={`/teams/${i.teamId}`} className="font-semibold hover:text-accent">
+                            <Link href={`/teams/view?id=${i.teamId}`} className="font-semibold hover:text-accent">
                               {t?.name}
                             </Link>{" "}
                             invited you to trial as <span className="font-semibold">{i.role}</span>
@@ -224,7 +224,7 @@ export default function DashboardPage() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm">
-                            <Link href={`/teams/${r.teamId}`} className="font-semibold hover:text-accent">
+                            <Link href={`/teams/view?id=${r.teamId}`} className="font-semibold hover:text-accent">
                               {t?.name}
                             </Link>{" "}
                             wants your {s.format} on {d.day} {d.time}
@@ -251,7 +251,7 @@ export default function DashboardPage() {
                         {p && <Avatar name={p.displayName} hue={p.hue} size="sm" />}
                         <div className="min-w-0 flex-1">
                           <p className="text-sm">
-                            <Link href={`/players/${i.profileId}`} className="font-semibold hover:text-accent">
+                            <Link href={`/players/view?id=${i.profileId}`} className="font-semibold hover:text-accent">
                               {p?.displayName}
                             </Link>{" "}
                             applied to {t?.name} as <span className="font-semibold">{i.role}</span>
@@ -323,7 +323,7 @@ export default function DashboardPage() {
                 </div>
               ) : (
                 myTeams.map((t) => (
-                  <Link key={t.id} href={`/teams/${t.id}`} className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface-2">
+                  <Link key={t.id} href={`/teams/view?id=${t.id}`} className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface-2">
                     <TeamLogo tag={t.tag} hue={t.hue} size="sm" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{t.name}</p>
@@ -343,7 +343,7 @@ export default function DashboardPage() {
             <div className="space-y-1 p-3">
               {suggestions.map((p) => (
                 <div key={p.id} className="flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-surface-2">
-                  <Link href={`/players/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
+                  <Link href={`/players/view?id=${p.id}`} className="flex min-w-0 flex-1 items-center gap-3">
                     <Avatar name={p.displayName} hue={p.hue} size="sm" />
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{p.displayName}</p>

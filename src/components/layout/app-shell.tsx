@@ -31,7 +31,7 @@ function useNotifications() {
       if (i.kind === "invite" && i.profileId === user.id)
         items.push({ id: i.id, text: `${team?.name ?? "A team"} invited you to trial as ${i.role}`, href: "/dashboard#invitations", at: i.createdAt });
       if (i.kind === "application" && capIds.has(i.teamId))
-        items.push({ id: i.id, text: `${profileById.get(i.profileId)?.displayName ?? "A player"} applied to ${team?.name}`, href: `/teams/${i.teamId}?tab=applications`, at: i.createdAt });
+        items.push({ id: i.id, text: `${profileById.get(i.profileId)?.displayName ?? "A player"} applied to ${team?.name}`, href: `/teams/view?id=${i.teamId}&tab=applications`, at: i.createdAt });
     }
     for (const r of db.scrimRequests) {
       if (r.status !== "pending") continue;
@@ -102,7 +102,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    if (ready && !user) router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+    if (ready && !user) router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
   }, [ready, user, router, pathname]);
 
   if (!ready || !user) {
