@@ -136,7 +136,7 @@ export default function FindPlayersPage() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
         <aside className={cn("lg:block", showFilters ? "block" : "hidden")}>
           <div className="rounded-2xl border border-line bg-surface p-5 lg:sticky lg:top-24">{filterPanel}</div>
         </aside>

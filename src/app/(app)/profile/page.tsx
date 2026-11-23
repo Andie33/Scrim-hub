@@ -49,7 +49,7 @@ export default function ProfilePage() {
           </Link>
         }
       />
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
         <form onSubmit={save}>
           <Card className="p-6">
             <ProfileFields draft={draft} onChange={setDraft} errors={errors} />

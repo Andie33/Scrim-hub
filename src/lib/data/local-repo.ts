@@ -5,6 +5,13 @@ import type { NewInvitation, NewScrim, NewTeam, Repo, TeamPatch } from "./repo";
 
 const KEY = "scrimhub:db:v1";
 
+const TABLES = ["profiles", "teams", "invitations", "scrims", "scrimRequests", "activity"] as const;
+
+/** Guard against corrupted or outdated localStorage payloads. */
+function isDatabase(v: unknown): v is Database {
+  return !!v && typeof v === "object" && TABLES.every((k) => Array.isArray((v as Record<string, unknown>)[k]));
+}
+
 function hueFrom(s: string) {
   let h = 0;
   for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) % 360;
@@ -20,8 +27,11 @@ export class LocalRepo implements Repo {
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) {
-        this.db = JSON.parse(raw) as Database;
-        return this.db;
+        const parsed = JSON.parse(raw) as Database;
+        if (isDatabase(parsed)) {
+          this.db = parsed;
+          return this.db;
+        }
       }
     } catch {
       /* storage unavailable — fall through to fresh seed */
@@ -59,11 +69,24 @@ export class LocalRepo implements Repo {
     return team;
   }
 
+  /**
+   * Restore the sample data. Profiles created through sign-up are kept so
+   * local accounts keep working after a reset.
+   */
   static reset() {
     try {
-      localStorage.removeItem(KEY);
+      const fresh = createSampleDatabase();
+      const sampleIds = new Set(fresh.profiles.map((p) => p.id));
+      const raw = localStorage.getItem(KEY);
+      const old = raw ? (JSON.parse(raw) as unknown) : null;
+      if (isDatabase(old)) fresh.profiles.push(...old.profiles.filter((p) => !sampleIds.has(p.id)));
+      localStorage.setItem(KEY, JSON.stringify(fresh));
     } catch {
-      /* noop */
+      try {
+        localStorage.removeItem(KEY);
+      } catch {
+        /* storage unavailable */
+      }
     }
   }
 
@@ -87,6 +110,8 @@ export class LocalRepo implements Repo {
     this.mutate((db) => {
       const p = db.profiles.find((x) => x.id === id);
       if (!p) throw new Error("Profile not found");
+      if (patch.riotId && db.profiles.some((x) => x.id !== id && x.riotId.toLowerCase() === patch.riotId!.toLowerCase()))
+        throw new Error("That Riot ID is already registered");
       Object.assign(p, patch);
     });
   }

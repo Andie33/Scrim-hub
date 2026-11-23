@@ -201,7 +201,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="mx-auto max-w-7xl">
           {!me ? (
             <div className="rounded-2xl border border-line bg-surface p-8 text-center text-muted">
-              Your profile is being created. If you just confirmed your email, refresh this page.
+              <p>We couldn&apos;t find a player profile for this account. If you just confirmed your email, refresh this page.</p>
+              <button
+                onClick={async () => {
+                  await signOut();
+                  router.push("/login");
+                }}
+                className="mt-4 font-semibold text-accent hover:text-accent-hot cursor-pointer"
+              >
+                Sign out
+              </button>
             </div>
           ) : (
             children

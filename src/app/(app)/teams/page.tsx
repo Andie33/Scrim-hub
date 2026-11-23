@@ -87,7 +87,7 @@ export default function TeamsPage() {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
           {list.map((t, i) => (
-            <div key={t.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+            <div key={t.id} className="min-w-0 animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
               <TeamCard team={t} profiles={profileById} mine={myIds.has(t.id)} />
             </div>
           ))}

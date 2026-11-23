@@ -17,22 +17,23 @@ import { InvitePlayerModal, PostScrimModal } from "@/components/game/action-moda
 import type { Profile } from "@/lib/types";
 import { formatScrimDate, timeAgo } from "@/lib/utils";
 
-function Countdown({ to, now }: { to: string; now: number }) {
+function Countdown({ to }: { to: string }) {
+  const now = useNow(1000);
   const ms = Math.max(0, new Date(to).getTime() - now);
   const d = Math.floor(ms / 86_400_000);
   const h = Math.floor((ms % 86_400_000) / 3_600_000);
   const m = Math.floor((ms % 3_600_000) / 60_000);
   const s = Math.floor((ms % 60_000) / 1000);
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-1.5 sm:gap-2">
       {[
         [d, "Days"],
         [h, "Hrs"],
         [m, "Min"],
         [s, "Sec"],
       ].map(([v, l]) => (
-        <div key={l as string} className="min-w-14 rounded-lg border border-white/10 bg-black/30 px-2 py-2 text-center backdrop-blur">
-          <p className="font-display text-2xl font-bold tabular-nums text-white">{String(v).padStart(2, "0")}</p>
+        <div key={l as string} className="min-w-12 rounded-lg border border-white/10 bg-black/30 px-1.5 py-2 text-center backdrop-blur sm:min-w-14 sm:px-2">
+          <p className="font-display text-xl font-bold tabular-nums text-white sm:text-2xl">{String(v).padStart(2, "0")}</p>
           <p className="text-[9px] uppercase tracking-[0.2em] text-white/60">{l}</p>
         </div>
       ))}
@@ -43,7 +44,7 @@ function Countdown({ to, now }: { to: string; now: number }) {
 export default function DashboardPage() {
   const app = useApp();
   const { me, db, myTeams, captainTeams, teamById, profileById, respondInvitation, respondScrimRequest } = app;
-  const now = useNow(1000);
+  const now = useNow(30_000);
   const [postOpen, setPostOpen] = useState(false);
   const [invitee, setInvitee] = useState<Profile | null>(null);
 
@@ -130,11 +131,11 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-6">
           {/* Next match hero */}
           {nextScrim && nextHost ? (
-            <div className="clip-corner relative animate-fade-up overflow-hidden bg-gradient-to-br from-accent-deep via-[#5a0a17] to-surface p-6 sm:p-8">
+            <div className="clip-corner relative animate-fade-up overflow-hidden bg-gradient-to-br from-accent-deep via-[#5a0a17] to-surface p-5 sm:p-8">
               <div className="pointer-events-none absolute inset-0 bg-grid opacity-30" />
               <div className="pointer-events-none absolute -right-16 top-0 h-full w-48 skew-x-[-18deg] bg-white/5" />
               <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -144,12 +145,12 @@ export default function DashboardPage() {
                   </Badge>
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <TeamLogo tag={nextHost.tag} hue={nextHost.hue} size="md" />
-                    <span className="font-display text-2xl font-bold uppercase text-white">{nextHost.name}</span>
+                    <span className="min-w-0 break-words font-display text-xl font-bold uppercase text-white sm:text-2xl">{nextHost.name}</span>
                     <span className="font-display text-lg font-bold text-white/50">VS</span>
                     {nextOpp && (
                       <>
                         <TeamLogo tag={nextOpp.tag} hue={nextOpp.hue} size="md" />
-                        <span className="font-display text-2xl font-bold uppercase text-white">{nextOpp.name}</span>
+                        <span className="min-w-0 break-words font-display text-xl font-bold uppercase text-white sm:text-2xl">{nextOpp.name}</span>
                       </>
                     )}
                   </div>
@@ -158,7 +159,7 @@ export default function DashboardPage() {
                     {formatScrimDate(nextScrim.scheduledAt).time}
                   </p>
                 </div>
-                <Countdown to={nextScrim.scheduledAt} now={now} />
+                <Countdown to={nextScrim.scheduledAt} />
               </div>
             </div>
           ) : (

@@ -115,8 +115,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     let unsub: (() => void) | undefined;
     (async () => {
       if (mode === "demo") {
-        setUser(readSession());
-        await reload();
+        const session = readSession();
+        const data = await repo().load().catch(() => EMPTY_DB);
+        setDb(data);
+        // Drop sessions whose profile no longer exists (e.g. cleared data).
+        if (session && data.profiles.some((p) => p.id === session.id)) setUser(session);
+        else writeSession(null);
         setReady(true);
         return;
       }
@@ -135,7 +139,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       unsub = () => sub.subscription.unsubscribe();
     })();
     return () => unsub?.();
-  }, [mode, reload]);
+  }, [mode, reload, repo]);
 
   /* ───── Auth ───── */
   const signIn = useCallback(
@@ -278,8 +282,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setMemberRole: (id, pid, role) => ok(run((r, a) => r.setMemberRole(a, id, pid, role).then(() => true), "Role updated")),
     sendInvitation: (input) =>
       ok(run((r, a) => r.sendInvitation(a, input).then(() => true), input.kind === "invite" ? "Invite sent" : "Application sent")),
-    respondInvitation: (id, accept) =>
-      ok(run((r, a) => r.respondInvitation(a, id, accept).then(() => true), accept ? "Welcome to the roster" : "Declined")),
+    respondInvitation: (id, accept) => {
+      const kind = db.invitations.find((i) => i.id === id)?.kind;
+      const msg = !accept ? "Declined" : kind === "application" ? "Player added to roster" : "Welcome to the roster";
+      return ok(run((r, a) => r.respondInvitation(a, id, accept).then(() => true), msg));
+    },
     cancelInvitation: (id) => ok(run((r, a) => r.cancelInvitation(a, id).then(() => true), "Withdrawn")),
     createScrim: (input) => run((r, a) => r.createScrim(a, input), "Scrim posted"),
     cancelScrim: (id) => ok(run((r, a) => r.cancelScrim(a, id).then(() => true), "Scrim cancelled")),

@@ -103,7 +103,7 @@ export default function PlayerProfilePage() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
         <div className="space-y-6">
           <Card>
             <CardHeader title="Performance" description="Last 50 competitive matches (sample)" />

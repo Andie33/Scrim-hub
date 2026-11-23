@@ -259,7 +259,7 @@ function TeamDetail() {
       )}
 
       {activeTab === "recruit" && isCaptain && (
-        <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
           <div>
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em]">Prospects</h3>

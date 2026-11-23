@@ -77,7 +77,7 @@ export default function SignupPage() {
 
       <AnimatePresence mode="wait">
         {step === 1 && (
-          <motion.form key="s1" onSubmit={nextStep} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+          <motion.form key="s1" noValidate onSubmit={nextStep} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
             <h1 className="font-display text-4xl font-bold uppercase tracking-tight">Create account</h1>
             <p className="text-muted">Free forever for players. Takes about a minute.</p>
             <div className="pt-4">
@@ -110,7 +110,7 @@ export default function SignupPage() {
         )}
 
         {step === 2 && (
-          <motion.form key="s2" onSubmit={submit} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
+          <motion.form key="s2" noValidate onSubmit={submit} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
             <h1 className="font-display text-4xl font-bold uppercase tracking-tight">Your player card</h1>
             <p className="mb-8 mt-2 text-muted">This is what captains see when they scout you.</p>
             <ProfileFields draft={draft} onChange={setDraft} errors={errors} showDisplayName={false} />

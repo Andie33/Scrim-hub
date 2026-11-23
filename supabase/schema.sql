@@ -211,7 +211,10 @@ create policy "members readable" on public.team_members for select to authentica
 create policy "members add by captain" on public.team_members for insert to authenticated with check (is_team_captain(team_id));
 create policy "members edit by captain" on public.team_members for update to authenticated using (is_team_captain(team_id));
 create policy "members remove by captain or self" on public.team_members for delete to authenticated
-  using (is_team_captain(team_id) or profile_id = auth.uid());
+  using (
+    (is_team_captain(team_id) or profile_id = auth.uid())
+    and profile_id <> (select owner_id from public.teams where id = team_id)
+  );
 
 -- Invitations: visible to the player and the team's captains
 create policy "invitations visible to parties" on public.invitations for select to authenticated
@@ -236,3 +239,22 @@ create policy "scrim requests create" on public.scrim_requests for insert to aut
 -- Activity feed
 create policy "activity readable" on public.activity for select to authenticated using (true);
 create policy "activity insert self" on public.activity for insert to authenticated with check (actor_id = auth.uid());
+
+-- ───────────────────────── Column-level write access ─────────────────────────
+-- RLS decides *which rows* a user may change; these grants decide *which columns*.
+-- Ownership, records, stats and scrim pairings only change through the RPCs above.
+
+revoke update on public.profiles, public.teams, public.team_members, public.scrims,
+  public.invitations, public.scrim_requests, public.activity from authenticated, anon;
+
+grant update (display_name, riot_id, rank, rank_tier, region, roles, agents, availability, bio, looking_for_team)
+  on public.profiles to authenticated;
+grant update (name, tag, region, description, recruiting, open_roles, min_rank) on public.teams to authenticated;
+grant update (role, is_captain) on public.team_members to authenticated;
+grant update (status) on public.scrims to authenticated;
+
+-- Captains may only cancel or complete a scrim directly; scheduling goes through respond_scrim_request.
+drop policy "scrims update by captain" on public.scrims;
+create policy "scrims update by captain" on public.scrims for update to authenticated
+  using (is_team_captain(team_id))
+  with check (status in ('cancelled', 'completed'));

@@ -15,7 +15,7 @@ export function TeamCard({ team, profiles, mine }: { team: Team; profiles: Map<s
   const total = team.record.wins + team.record.losses;
   const wr = total ? Math.round((team.record.wins / total) * 100) : 0;
   return (
-    <Link href={`/teams/${team.id}`} className="block">
+    <Link href={`/teams/${team.id}`} className="block min-w-0">
       <Card interactive className="group h-full overflow-hidden p-5">
         <div
           className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full opacity-30 blur-3xl transition-opacity group-hover:opacity-60"
@@ -24,8 +24,8 @@ export function TeamCard({ team, profiles, mine }: { team: Team; profiles: Map<s
         <div className="relative flex items-start gap-3">
           <TeamLogo tag={team.tag} hue={team.hue} size="lg" />
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="truncate font-display text-lg font-bold">{team.name}</p>
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <p className="min-w-0 max-w-full truncate font-display text-lg font-bold">{team.name}</p>
               {mine && <Badge tone="info">Your team</Badge>}
             </div>
             <div className="mt-1 flex items-center gap-2 text-xs text-faint">
@@ -36,7 +36,7 @@ export function TeamCard({ team, profiles, mine }: { team: Team; profiles: Map<s
               </span>
             </div>
           </div>
-          {team.recruiting ? <Badge tone="accent" dot>Recruiting</Badge> : <Badge>Full</Badge>}
+          <div className="shrink-0">{team.recruiting ? <Badge tone="accent" dot>Recruiting</Badge> : <Badge>Full</Badge>}</div>
         </div>
 
         <p className="relative mt-4 line-clamp-2 min-h-10 text-sm text-muted">{team.description}</p>
