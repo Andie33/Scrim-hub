@@ -75,9 +75,9 @@ function stats(id: string, rank: Rank) {
   const rankBoost = ["Iron", "Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ascendant", "Immortal", "Radiant"].indexOf(rank);
   return {
     winRate: 48 + (h % 12),
-    kd: Math.round((0.95 + ((h >> 3) % 40) / 100 + rankBoost * 0.02) * 100) / 100,
-    hsPercent: 18 + ((h >> 5) % 14),
-    acs: 190 + ((h >> 7) % 70) + rankBoost * 4,
+    kd: Math.round((0.95 + ((h >>> 3) % 40) / 100 + rankBoost * 0.02) * 100) / 100,
+    hsPercent: 18 + ((h >>> 5) % 14),
+    acs: 190 + ((h >>> 7) % 70) + rankBoost * 4,
   };
 }
 

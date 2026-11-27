@@ -59,8 +59,23 @@ const fromTeamPatch = (p: TeamPatch): Row => {
   return out;
 };
 
+/** Turn Postgres constraint errors into the same messages demo mode shows. */
+const FRIENDLY: [RegExp, string][] = [
+  [/teams_tag_key/, "That team tag is already taken"],
+  [/profiles_riot_id_key/, "That Riot ID is already registered"],
+  [/invitations_one_pending/, "An invite or application is already pending for this player"],
+  [/scrim_requests_one_pending/, "You already requested this scrim"],
+  [/team_members_pkey/, "Player is already on this team"],
+  [/teams_tag_check/, "Tags are 2–5 letters or numbers"],
+  [/row-level security|permission denied/, "You don't have permission to do that"],
+];
+
+export function friendlyError(message: string) {
+  return FRIENDLY.find(([re]) => re.test(message))?.[1] ?? message;
+}
+
 function check<T>(res: { data: T; error: { message: string } | null }): T {
-  if (res.error) throw new Error(res.error.message);
+  if (res.error) throw new Error(friendlyError(res.error.message));
   return res.data;
 }
 

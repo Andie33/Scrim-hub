@@ -29,9 +29,11 @@ jobs:
         env:
           STATIC_EXPORT: "1"
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
-          # Optional: add these as repository secrets to run against Supabase instead of demo mode.
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          # Public client values: they ship in the site's JavaScript by design and the
+          # database's row-level security protects the data. Remove both lines to
+          # deploy in demo mode (local sample data) instead.
+          NEXT_PUBLIC_SUPABASE_URL: https://zevuqhstgbqqsosajhuc.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_WRjZMGr-3XOPzrIVldP_JQ_alcL88jB
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

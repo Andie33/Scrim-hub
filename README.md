@@ -17,16 +17,32 @@ Open http://localhost:3000. With no Supabase keys, ScrimHub runs in **demo mode*
 - Or sign up. Demo accounts and all data live in your browser's `localStorage`.
 - **Reset sample data** is in the sidebar.
 
-## Going live with Supabase
+## Supabase (live backend)
 
-1. Create a Supabase project.
-2. Run `supabase/schema.sql` in the SQL editor. It creates the tables, row-level security policies, a sign-up trigger that builds the profile from sign-up metadata, and RPCs that accept invites and scrim requests atomically.
-3. Copy `.env.example` to `.env.local` and fill in:
-   ```
-   NEXT_PUBLIC_SUPABASE_URL=...
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-   ```
-4. Restart the dev server. The app switches to `SupabaseRepo` and real email/password auth automatically.
+The deployed site runs against the Supabase project `zevuqhstgbqqsosajhuc` (us-east-1). The deploy workflow sets its URL and publishable key. Both are public by design: they ship in the site's JavaScript, and row-level security protects the data.
+
+**Database**
+
+- `supabase/schema.sql`: tables, row-level security, column-level update grants, the sign-up trigger that builds a profile from sign-up metadata, and the `respond_invitation` / `respond_scrim_request` RPCs. Run it once on a fresh project.
+- `supabase/seed.sql`: optional sample community (24 players, 7 teams, scrims, activity). Seed players are placeholder accounts with no password and an `@scrimhub.invalid` email, so nobody can sign in as them. Regenerate it from the demo data with `npm run db:seed:generate`. The seed is safe to re-run; scrim times are relative to when it runs.
+- Remove the sample community: `delete from auth.users where raw_app_meta_data->>'seed' = 'true';` (everything they own cascades).
+
+**Auth settings** (Supabase dashboard → Authentication)
+
+- Site URL `https://andie33.github.io/Scrim-hub/`; redirect URLs include that address and `http://localhost:3000/**`.
+- Minimum password length 8, matching the app.
+- **Email confirmation is off** (auto-confirm). Supabase's built-in email service only delivers to your own organization's members, at 2 emails/hour, so real users couldn't confirm. To turn confirmation on, first add an SMTP provider (Resend, Postmark, SES…) under *Authentication → Emails → SMTP Settings*, then turn on **Confirm email** under *Authentication → Sign In / Providers → Email*. The app already sends users to `/dashboard/` from the confirmation link.
+
+**Local development against Supabase**
+
+Create `.env.local` (gitignored):
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=<publishable or anon key>
+```
+
+Leave both unset to run in demo mode. To deploy the site in demo mode, remove the two `NEXT_PUBLIC_SUPABASE_*` lines from `.github/workflows/deploy-pages.yml`.
 
 ## Deploying
 
@@ -39,7 +55,7 @@ The repo includes `.github/workflows/deploy-pages.yml`, which builds a static ex
 3. Push to `main` (or run the workflow manually from the **Actions** tab).
 4. The site goes live at `https://<user>.github.io/<repo>/`.
 
-To use Supabase instead of demo mode, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` as repository secrets. Also add the Pages URL under **Authentication → URL Configuration** in Supabase.
+The workflow builds against the Supabase project above. For a different project, change the two `NEXT_PUBLIC_SUPABASE_*` values in the workflow and add the Pages URL under **Authentication → URL Configuration** in Supabase.
 
 Build the static site locally with:
 

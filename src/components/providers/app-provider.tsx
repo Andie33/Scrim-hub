@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { LocalRepo } from "@/lib/data/local-repo";
 import type { NewInvitation, NewScrim, NewTeam, Repo, TeamPatch } from "@/lib/data/repo";
-import { SupabaseRepo } from "@/lib/data/supabase-repo";
+import { friendlyError, SupabaseRepo } from "@/lib/data/supabase-repo";
 import { DEMO_PROFILE_ID } from "@/lib/sample-data";
 import { getSupabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { Database, Profile, ProfileInput, Role, Team } from "@/lib/types";
@@ -58,6 +58,8 @@ function writeSession(s: SessionUser | null) {
 interface AppContextValue {
   mode: Mode;
   ready: boolean;
+  /** True after the user signed out on purpose, so guards send them home rather than to /login. */
+  signedOut: boolean;
   user: SessionUser | null;
   me: Profile | null;
   db: Database;
@@ -95,6 +97,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const repoRef = useRef<Repo | null>(null);
   const [ready, setReady] = useState(false);
   const [user, setUser] = useState<SessionUser | null>(null);
+  const [signedOut, setSignedOut] = useState(false);
+  // Any new session clears the intentional-sign-out flag.
+  useEffect(() => {
+    if (user) setSignedOut(false);
+  }, [user]);
   const [db, setDb] = useState<Database>(EMPTY_DB);
 
   const repo = useCallback((): Repo => {
@@ -167,6 +174,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           email: em,
           password,
           options: {
+            // Where the confirmation email link lands (must be in Supabase's redirect allow list).
+            emailRedirectTo: `${window.location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/dashboard/`,
             data: {
               display_name: profile.displayName,
               riot_id: profile.riotId,
@@ -180,7 +189,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
             },
           },
         });
-        if (error) throw new Error(error.message);
+        if (error) {
+          // The sign-up trigger fails on a duplicate Riot ID; Supabase reports it generically.
+          if (/database error saving new user/i.test(error.message)) throw new Error("That Riot ID is already registered");
+          throw new Error(friendlyError(error.message));
+        }
         return { needsConfirmation: !data.session };
       }
       const accounts = readAccounts();
@@ -210,6 +223,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [mode, reload]);
 
   const signOut = useCallback(async () => {
+    setSignedOut(true);
     if (mode === "supabase") await getSupabase().auth.signOut();
     writeSession(null);
     setUser(null);
@@ -261,6 +275,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const value: AppContextValue = {
     mode,
     ready,
+    signedOut,
     user,
     me,
     db,

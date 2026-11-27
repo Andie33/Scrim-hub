@@ -97,13 +97,15 @@ function NotificationBell() {
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
-  const { ready, user, me, mode, signOut, resetDemo } = useApp();
+  const { ready, user, me, mode, signOut, resetDemo, signedOut } = useApp();
   const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
-    if (ready && !user) router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
-  }, [ready, user, router, pathname]);
+    if (!ready || user) return;
+    if (signedOut) router.replace("/");
+    else router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
+  }, [ready, user, router, pathname, signedOut]);
 
   if (!ready || !user) {
     return (
