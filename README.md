@@ -27,6 +27,8 @@ The deployed site runs against the Supabase project `zevuqhstgbqqsosajhuc` (us-e
 - `supabase/seed.sql`: optional sample community (24 players, 7 teams, scrims, activity). Seed players are placeholder accounts with no password and an `@scrimhub.invalid` email, so nobody can sign in as them. Regenerate it from the demo data with `npm run db:seed:generate`. The seed is safe to re-run; scrim times are relative to when it runs.
 - Remove the sample community: `delete from auth.users where raw_app_meta_data->>'seed' = 'true';` (everything they own cascades).
 
+**Keep-alive**: free Supabase projects pause after ~7 days without activity, which breaks login. `.github/workflows/supabase-keepalive.yml` queries the project every 3 days. A failed run (GitHub emails you) usually means the project is paused; restore it in the Supabase dashboard. GitHub turns off scheduled workflows after 60 days without commits; re-enable it from the Actions tab if that happens.
+
 **Auth settings** (Supabase dashboard → Authentication)
 
 - Site URL `https://andie33.github.io/Scrim-hub/`; redirect URLs include that address and `http://localhost:3000/**`.
