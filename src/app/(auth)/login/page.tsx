@@ -59,7 +59,7 @@ function LoginForm() {
           </span>
           <span className="flex-1">
             <span className="block font-display font-bold uppercase tracking-wide">{busy === "demo" ? "Loading…" : "Try the demo account"}</span>
-            <span className="block text-sm text-muted">Jump in as Vyrex, IGL of Crimson Protocol</span>
+            <span className="block text-sm text-muted">Jump in as Shaheen, IGL of Crimson Protocol</span>
           </span>
         </button>
       )}

@@ -31,7 +31,7 @@ export function defaultDraft(displayName = ""): ProfileDraft {
 export function validateDraft(d: ProfileDraft) {
   const errors: Partial<Record<keyof ProfileDraft, string>> = {};
   if (d.displayName.trim().length < 2) errors.displayName = "At least 2 characters.";
-  if (!isValidRiotId(d.riotId)) errors.riotId = "Use the format Name#TAG (e.g. Kairo#0001).";
+  if (!isValidRiotId(d.riotId)) errors.riotId = "Use the format Name#TAG (e.g. Toofan#0001).";
   if (!d.roles.length) errors.roles = "Pick at least one role.";
   if (!d.availability.days.length) errors.availability = "Pick at least one day.";
   return errors;
@@ -68,7 +68,7 @@ export function ProfileFields({
           <Label htmlFor="riotId" hint="Name#TAG">
             Riot ID
           </Label>
-          <Input id="riotId" placeholder="Kairo#0001" value={draft.riotId} onChange={(e) => set("riotId", e.target.value)} className="font-mono" />
+          <Input id="riotId" placeholder="Toofan#0001" value={draft.riotId} onChange={(e) => set("riotId", e.target.value)} className="font-mono" />
           <FieldError>{errors.riotId}</FieldError>
         </div>
         <div>

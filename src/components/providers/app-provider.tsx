@@ -216,7 +216,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const signInDemo = useCallback(async () => {
     if (mode !== "demo") throw new Error("Demo login is only available without Supabase configured");
-    const s = { id: DEMO_PROFILE_ID, email: "vyrex@demo.scrimhub.gg" };
+    const s = { id: DEMO_PROFILE_ID, email: "shaheen@demo.scrimhub.gg" };
     writeSession(s);
     setUser(s);
     await reload();

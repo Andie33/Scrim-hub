@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000. With no Supabase keys, ScrimHub runs in **demo mode**:
 
-- Click **Try the demo account** on the login page to play as *Vyrex*, captain of Crimson Protocol, with pending invites, applications and scrim requests.
+- Click **Try the demo account** on the login page to play as *Shaheen*, captain of Crimson Protocol, with pending invites, applications and scrim requests.
 - Or sign up. Demo accounts and all data live in your browser's `localStorage`.
 - **Reset sample data** is in the sidebar.
 

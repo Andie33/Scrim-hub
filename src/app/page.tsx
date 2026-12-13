@@ -11,11 +11,11 @@ import { RANKS, ROLES } from "@/lib/types";
 const TICKER = [
   "Nova Vertex needs a Sentinel · NA · Diamond+",
   "Helix Five posted a Bo3 on Abyss · EU",
-  "Ravenna joined Helix Five as Initiator",
+  "Mahnoor joined Helix Five as Initiator",
   "Zenith Rising scrim tonight · AP · Lotus / Fracture",
   "Obsidian recruiting Controller · Weekends",
   "Sol Nascente procurando Iniciador · BR",
-  "Minjae is LFT · KR · Radiant",
+  "Junaid is LFT · KR · Radiant",
 ];
 
 const FEATURES = [

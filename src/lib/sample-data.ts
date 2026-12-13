@@ -38,30 +38,30 @@ const WEEKEND: Day[] = ["Sat", "Sun"];
 const ALL: Day[] = [...WEEKNIGHTS, ...WEEKEND];
 
 const PLAYER_SEEDS: Seed[] = [
-  [DEMO_PROFILE_ID, "Vyrex", "CRP", "Immortal", 1, "NA", ["Initiator", "Controller"], ["Sova", "Fade", "Omen"], WEEKNIGHTS, "19:00", "23:30", false, "IGL for Crimson Protocol. Info-first, utility-heavy, comms clean. Grinding for Premier Contender."],
-  ["p_01", "Kairo", "0001", "Immortal", 3, "NA", ["Duelist"], ["Jett", "Raze", "Neon"], ALL, "18:00", "01:00", false, "Entry with ex-T2 experience. I take first contact so you don't have to."],
-  ["p_02", "nyxie", "lux", "Ascendant", 3, "NA", ["Controller"], ["Viper", "Astra", "Harbor"], WEEKNIGHTS, "20:00", "00:00", false, "Viper main. Lineups on every map, lurk-friendly smokes."],
-  ["p_03", "Halcyon", "777", "Immortal", 2, "NA", ["Sentinel", "Flex"], ["Killjoy", "Cypher", "Chamber"], ALL, "17:00", "23:00", false, "Anchor. Patient, setup-heavy, loves retakes."],
-  ["p_04", "drift", "kr8", "Diamond", 3, "NA", ["Initiator"], ["Skye", "KAY/O", "Breach"], WEEKEND, "12:00", "20:00", true, "Flash-for-entry initiator. Looking for a consistent weekend stack."],
-  ["p_05", "Solace", "heal", "Ascendant", 1, "NA", ["Sentinel"], ["Sage", "Deadlock", "Vyse"], WEEKNIGHTS, "19:00", "23:00", true, "Calm comms, good mid-round calls. Open to IGL."],
-  ["p_06", "Ravenna", "EUW", "Immortal", 1, "EU", ["Duelist", "Initiator"], ["Reyna", "Iso", "Fade"], ALL, "18:00", "23:00", true, "Aggressive duelist from Berlin. Fluent EN/DE."],
-  ["p_07", "Toxin", "vip", "Diamond", 2, "EU", ["Controller"], ["Viper", "Brimstone", "Clove"], WEEKNIGHTS, "19:30", "23:30", true, "Controller mains are rare. I'm one. Hit me up."],
-  ["p_08", "MarrowX", "333", "Radiant", null, "EU", ["Duelist"], ["Jett", "Raze"], ALL, "16:00", "02:00", false, "Radiant op/duelist. Only serious teams please."],
-  ["p_09", "Lumen", "ttv", "Ascendant", 2, "EU", ["Initiator", "Flex"], ["Sova", "Gekko", "Tejo"], WEEKEND, "14:00", "22:00", true, "Streamer, initiator flex. Positive vibes only."],
-  ["p_10", "Kenji", "jp1", "Immortal", 2, "AP", ["Sentinel"], ["Cypher", "Killjoy"], WEEKNIGHTS, "20:00", "01:00", true, "Info sentinel. Tokyo-based, low ping to SG/HK servers."],
-  ["p_11", "Bao", "sea", "Diamond", 1, "AP", ["Duelist", "Flex"], ["Phoenix", "Yoru", "Raze"], ALL, "19:00", "00:00", true, "Yoru one-trick in recovery. Can flex anything."],
-  ["p_12", "Seoyeon", "kr", "Immortal", 3, "KR", ["Controller", "Initiator"], ["Astra", "Omen", "Fade"], ALL, "21:00", "03:00", false, "Astra main. Strict practice schedule."],
-  ["p_13", "Minjae", "pro", "Radiant", null, "KR", ["Duelist"], ["Neon", "Jett", "Iso"], WEEKNIGHTS, "20:00", "02:00", true, "Ex-academy. Looking for Challengers-bound team."],
-  ["p_14", "Vela", "lat", "Ascendant", 3, "LATAM", ["Sentinel", "Controller"], ["Chamber", "Omen", "Sage"], ALL, "18:00", "23:00", true, "Hola! Bilingual, sentinel/controller flex."],
-  ["p_15", "Tuco", "mx", "Diamond", 3, "LATAM", ["Initiator"], ["Breach", "Skye"], WEEKEND, "13:00", "21:00", true, "Breach stuns win rounds."],
-  ["p_16", "Caio", "br1", "Immortal", 1, "BR", ["Duelist"], ["Raze", "Phoenix", "Neon"], ALL, "19:00", "01:00", true, "Raze satchels > your aim. BR server grinder."],
-  ["p_17", "Luana", "br", "Ascendant", 2, "BR", ["Controller"], ["Harbor", "Clove", "Astra"], WEEKNIGHTS, "20:00", "00:00", false, "Clove main, IGL experience in Game Changers qualifiers."],
-  ["p_18", "Echo", "404", "Platinum", 3, "NA", ["Flex"], ["Sage", "Sova", "Omen", "Reyna"], ALL, "16:00", "22:00", true, "Grinding up. Fill anything, learn fast, coachable."],
-  ["p_19", "Ghostline", "sh", "Ascendant", 1, "NA", ["Sentinel"], ["Cypher", "Vyse"], WEEKNIGHTS, "21:00", "01:00", true, "Cypher cams everywhere. Night owl."],
-  ["p_20", "Ember", "fire", "Diamond", 1, "NA", ["Duelist"], ["Phoenix", "Reyna", "Waylay"], WEEKEND, "11:00", "19:00", true, "Self-sufficient duelist, weekend warrior."],
-  ["p_21", "Quill", "ink", "Gold", 2, "EU", ["Initiator"], ["Sova", "Skye"], ALL, "18:00", "22:00", true, "Learning lineups every day. Looking for a chill team to grow with."],
-  ["p_22", "Atlas", "map", "Immortal", 1, "EU", ["Controller", "Sentinel"], ["Omen", "Killjoy"], WEEKNIGHTS, "19:00", "23:00", false, "Shotcaller. Structure over chaos."],
-  ["p_23", "Pixel", "8bit", "Ascendant", 1, "NA", ["Initiator", "Duelist"], ["KAY/O", "Gekko", "Jett"], ALL, "17:00", "00:00", true, "Mechanical initiator, comfortable on entry."],
+  [DEMO_PROFILE_ID, "Shaheen", "CRP", "Immortal", 1, "NA", ["Initiator", "Controller"], ["Sova", "Fade", "Omen"], WEEKNIGHTS, "19:00", "23:30", false, "IGL for Crimson Protocol. Info-first, utility-heavy, comms clean. Grinding for Premier Contender."],
+  ["p_01", "Toofan", "0001", "Immortal", 3, "NA", ["Duelist"], ["Jett", "Raze", "Neon"], ALL, "18:00", "01:00", false, "Entry with ex-T2 experience. I take first contact so you don't have to."],
+  ["p_02", "zoya", "lux", "Ascendant", 3, "NA", ["Controller"], ["Viper", "Astra", "Harbor"], WEEKNIGHTS, "20:00", "00:00", false, "Viper main. Lineups on every map, lurk-friendly smokes."],
+  ["p_03", "Qila", "777", "Immortal", 2, "NA", ["Sentinel", "Flex"], ["Killjoy", "Cypher", "Chamber"], ALL, "17:00", "23:00", false, "Anchor. Patient, setup-heavy, loves retakes."],
+  ["p_04", "Hamza", "khi", "Diamond", 3, "NA", ["Initiator"], ["Skye", "KAY/O", "Breach"], WEEKEND, "12:00", "20:00", true, "Flash-for-entry initiator from Karachi. Looking for a consistent weekend stack."],
+  ["p_05", "Sukoon", "heal", "Ascendant", 1, "NA", ["Sentinel"], ["Sage", "Deadlock", "Vyse"], WEEKNIGHTS, "19:00", "23:00", true, "Calm comms, good mid-round calls. Open to IGL."],
+  ["p_06", "Mahnoor", "LHR", "Immortal", 1, "EU", ["Duelist", "Initiator"], ["Reyna", "Iso", "Fade"], ALL, "18:00", "23:00", true, "Aggressive duelist, Lahori in Berlin. Fluent EN/DE/Urdu."],
+  ["p_07", "Zehar", "vip", "Diamond", 2, "EU", ["Controller"], ["Viper", "Brimstone", "Clove"], WEEKNIGHTS, "19:30", "23:30", true, "Controller mains are rare. I'm one. Chai pe baat karein?"],
+  ["p_08", "Baadshah", "333", "Radiant", null, "EU", ["Duelist"], ["Jett", "Raze"], ALL, "16:00", "02:00", false, "Radiant op/duelist. Only serious teams please."],
+  ["p_09", "Noor", "ttv", "Ascendant", 2, "EU", ["Initiator", "Flex"], ["Sova", "Gekko", "Tejo"], WEEKEND, "14:00", "22:00", true, "Streamer, initiator flex. Positive vibes only."],
+  ["p_10", "Kashif", "isb", "Immortal", 2, "AP", ["Sentinel"], ["Cypher", "Killjoy"], WEEKNIGHTS, "20:00", "01:00", true, "Info sentinel from Islamabad. Low ping to Mumbai/Bahrain servers."],
+  ["p_11", "Bilal", "sea", "Diamond", 1, "AP", ["Duelist", "Flex"], ["Phoenix", "Yoru", "Raze"], ALL, "19:00", "00:00", true, "Yoru one-trick in recovery. Can flex anything."],
+  ["p_12", "Sitara", "kr", "Immortal", 3, "KR", ["Controller", "Initiator"], ["Astra", "Omen", "Fade"], ALL, "21:00", "03:00", false, "Astra main. Strict practice schedule."],
+  ["p_13", "Junaid", "pro", "Radiant", null, "KR", ["Duelist"], ["Neon", "Jett", "Iso"], WEEKNIGHTS, "20:00", "02:00", true, "Ex-academy. Looking for Challengers-bound team."],
+  ["p_14", "Hira", "lat", "Ascendant", 3, "LATAM", ["Sentinel", "Controller"], ["Chamber", "Omen", "Sage"], ALL, "18:00", "23:00", true, "Salaam! Karachi-born, now in LATAM. Sentinel/controller flex."],
+  ["p_15", "Bijli", "mx", "Diamond", 3, "LATAM", ["Initiator"], ["Breach", "Skye"], WEEKEND, "13:00", "21:00", true, "Breach stuns win rounds."],
+  ["p_16", "Patakha", "br1", "Immortal", 1, "BR", ["Duelist"], ["Raze", "Phoenix", "Neon"], ALL, "19:00", "01:00", true, "Raze satchels > your aim. Patakha by name, patakha by nature."],
+  ["p_17", "Laiba", "br", "Ascendant", 2, "BR", ["Controller"], ["Harbor", "Clove", "Astra"], WEEKNIGHTS, "20:00", "00:00", false, "Clove main, IGL experience in Game Changers qualifiers."],
+  ["p_18", "Goonj", "404", "Platinum", 3, "NA", ["Flex"], ["Sage", "Sova", "Omen", "Reyna"], ALL, "16:00", "22:00", true, "Grinding up. Fill anything, learn fast, coachable."],
+  ["p_19", "Saaya", "sh", "Ascendant", 1, "NA", ["Sentinel"], ["Cypher", "Vyse"], WEEKNIGHTS, "21:00", "01:00", true, "Cypher cams everywhere. Night owl."],
+  ["p_20", "Angaar", "fire", "Diamond", 1, "NA", ["Duelist"], ["Phoenix", "Reyna", "Waylay"], WEEKEND, "11:00", "19:00", true, "Self-sufficient duelist, weekend warrior."],
+  ["p_21", "Qalam", "ink", "Gold", 2, "EU", ["Initiator"], ["Sova", "Skye"], ALL, "18:00", "22:00", true, "Learning lineups every day. Looking for a chill team to grow with."],
+  ["p_22", "Naqsha", "map", "Immortal", 1, "EU", ["Controller", "Sentinel"], ["Omen", "Killjoy"], WEEKNIGHTS, "19:00", "23:00", false, "Shotcaller. Structure over chaos."],
+  ["p_23", "Daniyal", "8bit", "Ascendant", 1, "NA", ["Initiator", "Duelist"], ["KAY/O", "Gekko", "Jett"], ALL, "17:00", "00:00", true, "Mechanical initiator, comfortable on entry."],
 ];
 
 function hash(s: string) {
@@ -258,11 +258,11 @@ export function createSampleDatabase(now = Date.now()): Database {
 
   const activity: Activity[] = [
     { id: "a_01", kind: "scrim_scheduled", actorId: DEMO_PROFILE_ID, teamId: "t_crp", text: "Crimson Protocol locked in a Bo3 vs Nova Vertex", createdAt: iso(-3 * HOUR, now) },
-    { id: "a_02", kind: "member_joined", actorId: "p_19", teamId: "t_nvx", text: "Ghostline joined Nova Vertex as Sentinel", createdAt: iso(-7 * HOUR, now) },
+    { id: "a_02", kind: "member_joined", actorId: "p_19", teamId: "t_nvx", text: "Saaya joined Nova Vertex as Sentinel", createdAt: iso(-7 * HOUR, now) },
     { id: "a_03", kind: "scrim_posted", actorId: "p_10", teamId: "t_zen", text: "Zenith Rising posted a 2-map scrim on Lotus & Fracture", createdAt: iso(-5 * HOUR, now) },
     { id: "a_04", kind: "team_created", actorId: "p_20", teamId: "t_obs", text: "Obsidian is recruiting Controller, Sentinel and Initiator", createdAt: iso(-1 * DAY, now) },
     { id: "a_05", kind: "scrim_posted", actorId: "p_22", teamId: "t_hlx", text: "Helix Five posted a coach-observed Bo3", createdAt: iso(-2 * DAY, now) },
-    { id: "a_06", kind: "member_joined", actorId: "p_06", teamId: "t_hlx", text: "Ravenna joined Helix Five as Initiator", createdAt: iso(-3 * DAY, now) },
+    { id: "a_06", kind: "member_joined", actorId: "p_06", teamId: "t_hlx", text: "Mahnoor joined Helix Five as Initiator", createdAt: iso(-3 * DAY, now) },
   ];
 
   const db: Database = { profiles, teams, invitations, scrims, scrimRequests, activity };

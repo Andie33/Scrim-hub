@@ -60,10 +60,10 @@ export function HeroVisual() {
         <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
           <div className="rounded-2xl border border-line-strong bg-surface/95 p-4 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center gap-3">
-              <Avatar name="Kairo" hue={12} size="md" online />
+              <Avatar name="Toofan" hue={12} size="md" online />
               <div>
-                <p className="font-display font-bold">Kairo</p>
-                <p className="font-mono text-[11px] text-faint">Kairo#0001</p>
+                <p className="font-display font-bold">Toofan</p>
+                <p className="font-mono text-[11px] text-faint">Toofan#0001</p>
               </div>
             </div>
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -95,7 +95,7 @@ export function HeroVisual() {
                 <Check className="size-4" />
               </span>
               <div>
-                <p className="text-sm font-semibold">nyxie joined your roster</p>
+                <p className="text-sm font-semibold">zoya joined your roster</p>
                 <p className="mt-0.5 text-xs text-muted">Controller · Ascendant 3</p>
               </div>
             </div>
